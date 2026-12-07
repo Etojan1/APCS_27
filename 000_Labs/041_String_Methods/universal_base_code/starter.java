@@ -10,8 +10,11 @@ import java.util.Random;
 
 class starter {
 	public static void main(String args[]) {
-		// Your code goes below here
-		BaseClass test = new BaseClass();
+		Scanner sc = new Scanner(System.in);
+		System.out.print("Enter a first name and last name with a space in the middle.");
+		String name = sc.nextLine();
+        int num = name.indexOf(" ");
+		System.out.println(name.substring(num + 1));
 
 
 		
