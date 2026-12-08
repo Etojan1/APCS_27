@@ -10,7 +10,7 @@ class starter {
 	public static void main(String args[]) throws FileNotFoundException {
 		Scanner sc = new Scanner(System.in);
 		System.out.println("Please enter the file name of one of the text files in the \'books\' folder: (Ex: test.txt)");
-		String textFile = sc.nextLine();		// This is one of the files in the 'books' folder. It MUST exist.
+		String textFile = sc.nextLine();
 		String[] arr = fillArray(textFile);		// Uses the fillArray method that has been built below. This fills the array 'arr' with each word individually in the text file.
 		System.out.println();
 
@@ -31,7 +31,38 @@ class starter {
 			String choice = sc.nextLine();
 			System.out.println();
 
-			// Your code goes here.
+			    if(choice.equals("file") || choice.equals("1")){
+                System.out.println(textFile);
+            }
+            else if(choice.equals("print") || choice.equals("2")){
+                printsArray(arr);
+            }
+            else if(choice.equals("printBack") || choice.equals("3")){
+                printsArrayBack(arr);
+            }
+            else if(choice.equals("printNum") || choice.equals("4")){
+                System.out.println("How many words would you like to print?");
+                int num = sc.nextInt();
+                sc.nextLine();
+                printsNumber(arr, num);
+            }
+            else if(choice.equals("change") || choice.equals("5")){
+                System.out.println("Enter a new text file:");
+                textFile = sc.nextLine();
+                arr = fillArray(textFile);
+            }
+            else if(choice.equals("check") || choice.equals("6")){
+                System.out.println("What word would you like to check?");
+                String check = sc.nextLine();
+                System.out.println(checksArray(arr, check));
+            }
+            else if(choice.equals("common") || choice.equals("7")){
+                System.out.println(mostCommon(arr));
+            }
+            else{
+                System.out.println("Invalid choice. Try again.");
+            }
+
 
 			System.out.println("----------");
 		}
@@ -42,16 +73,26 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
+		  for(int i = 0; i < arr.length; i++){
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
 
-	}
+	
 
 
 	/* ---------------------------------------------------------------------------------------
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
+		 for(int i = arr.length - 1; i >= 0; i--){
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
 
-	}
+	
 
 
 	/* ---------------------------------------------------------------------------------------
@@ -60,8 +101,21 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
+		if(num > arr.length){
+            System.out.println("Number is too large. Try again.");
+            return;
+		}
 
-	}
+        for(int i = 0; i < num; i++){
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+
+        
+
+
+	
 
 
 	/* ---------------------------------------------------------------------------------------
@@ -70,9 +124,18 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
+		 int count = 0;
 
-		return 0;	// Dummy value, delete when needed.
-	}
+        for(int i = 0; i < arr.length; i++){
+            if(arr[i].equals(check)){
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+	
 
 
 	/* ---------------------------------------------------------------------------------------
@@ -82,9 +145,23 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
+		String common = "";
+        int max = 0;
 
-		return "";	// Dummy value, delete when needed.
-	}
+        for(int i = 0; i < arr.length; i++){
+            int count = checksArray(arr, arr[i]);
+
+            if(count > max){
+                max = count;
+                common = arr[i];
+            }
+        }
+
+        return common;
+    }
+
+		
+	
 
 
 
