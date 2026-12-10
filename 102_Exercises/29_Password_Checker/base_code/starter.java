@@ -17,7 +17,8 @@ class starter {
             count++;
         }  
 		
-		String [] passwords = new String[count];		// This is the array you will be using.
+		String [] passwords = new String[count];	
+
 
         //Reading each line of the file using Scanner class
 		int i = 0;
@@ -27,9 +28,34 @@ class starter {
 			i++;
         }  
 
-		/* ----------------------------------------------------------------------------------------- */
-		// Start here, use the array passwords
+		String[] stuff = {"!", "@", "#", "$", "%", "^", "&", "*"};
+        int strength1 = 0;
+        int strength2 = 0;
+        int strength3 = 0;
 
-		
-	}
+          for (String a : passwords) {
+    boolean longEnough = a.length() >= 8;
+    boolean hasSymbol = false;
+
+    for (String symbol : stuff) {
+        if (a.contains(symbol)) {
+            hasSymbol = true;
+        }
+    }
+    if (longEnough) {
+        strength1++;
+    }
+    if (hasSymbol) {
+        strength2++;
+    }
+    if (longEnough && hasSymbol) {
+        strength3++;
+    }
 }
+ System.out.println("Strength 1: " + strength1);
+ System.out.println("Strength 2: " + strength2);
+ System.out.println("Strength 3: " + strength3);
+}
+}
+
+          
